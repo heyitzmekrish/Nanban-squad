@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NANBAN SQUAD HQ — All Is Well!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Chunky Cartoon), Space Grotesk (UI), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Nanban Tamil Movie Inspired Palette */
+      --nanban-yellow: #FFC93C;
+      --nanban-cyan: #00B4D8;
+      --nanban-coral: #FF6B35;
+      --nanban-emerald: #2EC4B6;
+      --nanban-ink: #1A1A2E;
+
+      /* Default Gate Theme */
+      --bg-main: #FFFBEB;
+      --bg-gradient: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 52%, #E0F7FA 100%);
+      --bg-card: #FFFFFF;
+      --bg-accent: #FFC93C;
+      --text-main: #1A1A2E;
+      --text-muted: #4B5563;
+      --border-color: #1A1A2E;
+      --primary: #00B4D8;
+      --secondary: #FF6B35;
+      --highlight: #FFC93C;
+    }
+
+    /* Character 1: Bablu Balz — Photography, Beach & Code */
+    body.theme-bablu {
+      --bg-main: #ECFEFF;
+      --bg-gradient: linear-gradient(145deg, #FEF3C7 0%, #E0F7FA 48%, #CCFBF1 100%);
+      --bg-card: #FFFFFF;
+      --bg-accent: #FFE58F;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border-color: #1A1A2E;
+      --primary: #00B4D8;
+      --secondary: #FF6B35;
+      --highlight: #2EC4B6;
+    }
+
+    /* Character 2: Gentle Hero — Midnight Vigilante & Cruiser Highway */
+    body.theme-gentle {
+      --bg-main: #0F172A;
+      --bg-gradient: radial-gradient(circle at 80% 10%, rgba(255, 201, 60, 0.2) 0%, #111827 50%, #090D16 100%);
+      --bg-card: #1E293B;
+      --bg-accent: #334155;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #FFC93C;
+      --primary: #FFC93C;
+      --secondary: #FF6B35;
+      --highlight: #FBBF24;
+    }
+
+    /* Character 3: Krish Bro — Red Suit + Pitch-Green Comic Arena */
+    body.theme-krish {
+      --bg-main: #FEF2F2;
+      --bg-gradient: linear-gradient(155deg, #FEE2E2 0%, #ECFDF5 52%, #DCFCE7 100%);
+      --bg-card: #FFFFFF;
+      --bg-accent: #FECACA;
+      --text-main: #1A1A2E;
+      --text-muted: #374151;
+      --border-color: #1A1A2E;
+      --primary: #E11D48;
+      --secondary: #16A34A;
+      --highlight: #FFC93C;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: var(--bg-main);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, .font-cartoon {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    .font-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Halftone Comic Background Dots */
+    .halftone-overlay {
+      background-image: radial-gradient(rgba(26, 26, 46, 0.085) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+    }
+    body.theme-gentle .halftone-overlay {
+      background-image: radial-gradient(rgba(255, 201, 60, 0.1) 1.5px, transparent 1.5px);
+    }
+
+    /* Chunky Comic Card & Push-Buttons */
+    .comic-card {
+      background-color: var(--bg-card);
+      border: 3.5px solid var(--border-color);
+      box-shadow: 6px 6px 0px var(--border-color);
+      border-radius: 1.4rem;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .comic-card-hover:hover {
+      transform: translate(-3px, -3px) rotate(-0.4deg);
+      box-shadow: 9px 9px 0px var(--border-color);
+    }
+
+    body.theme-gentle .comic-card {
+      box-shadow: 6px 6px 0px #000000, 0 0 20px rgba(255, 201, 60, 0.12);
+    }
+
+    .comic-btn {
+      font-family: 'Fredoka', cursive, sans-serif;
+      border: 3px solid var(--border-color);
+      box-shadow: 4px 4px 0px var(--border-color);
+      border-radius: 1rem;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px) scale(1.02);
+      box-shadow: 6px 6px 0px var(--border-color);
+    }
+
+    .comic-btn:active:not(:disabled) {
+      transform: translate(3px, 3px) scale(0.98);
+      box-shadow: 1px 1px 0px var(--border-color);
+    }
+
+    .comic-input {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 3px solid var(--border-color);
+      border-radius: 0.9rem;
+      outline: none;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .comic-input:focus {
+      box-shadow: 4px 4px 0px var(--primary);
+    }
+
+    /* Bablu Viewfinder Overlay */
+    #viewfinder-frame { display: none; }
+    body.theme-bablu #viewfinder-frame { display: block; }
+
+    /* Animatic Breaking News Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Rich Animatic Keyframes */
+    @keyframes cartoonBounce {
+      0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+      40% { transform: translateY(-8px) scaleY(1.04) scaleX(0.97); }
+      70% { transform: translateY(2px) scaleY(0.96) scaleX(1.03); }
+    }
+
+    @keyframes shakeAlarm {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      15% { transform: translateX(-10px) rotate(-4deg); }
+      30% { transform: translateX(10px) rotate(4deg); }
+      45% { transform: translateX(-7px) rotate(-3deg); }
+      60% { transform: translateX(7px) rotate(3deg); }
+      75% { transform: translateX(-4px) rotate(-1deg); }
+    }
+
+    @keyframes panicTremble {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-2px, 1px) rotate(-1.5deg); }
+      50% { transform: translate(2px, -1px) rotate(1.5deg); }
+      75% { transform: translate(-1px, -2px) rotate(-1deg); }
+    }
+
+    @keyframes floatDoodle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.72) translateY(10px); opacity: 0; }
+      70% { transform: scale(1.04) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    @keyframes tabSlideBounce {
+      0% { transform: translateY(18px) scale(0.97); opacity: 0; }
+      70% { transform: translateY(-3px) scale(1.01); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes clapperSnap {
+      0% { transform: scaleY(0); opacity: 0; }
+      20% { transform: scaleY(1); opacity: 1; }
+      80% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(0); opacity: 0; }
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    @keyframes guiltPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+      50% { box-shadow: 0 0 26px 8px rgba(225, 29, 72, 0.9); }
+    }
+
+    @keyframes burstFloat {
+      0% { transform: translate(-50%, 0) scale(0.6) rotate(-8deg); opacity: 1; }
+      50% { transform: translate(-50%, -36px) scale(1.2) rotate(6deg); opacity: 1; }
+      100% { transform: translate(-50%, -72px) scale(0.9) rotate(-4deg); opacity: 0; }
+    }
+
+    @keyframes spinStars {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .anim-bounce { animation: cartoonBounce 2.6s ease-in-out infinite; }
+    .anim-shake { animation: shakeAlarm 0.55s ease-in-out; }
+    .anim-tremble { animation: panicTremble 0.28s linear infinite; }
+    .anim-float { animation: floatDoodle 4.5s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-tab { animation: tabSlideBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .anim-guilt-hot { animation: guiltPulse 1.05s infinite; }
+    .anim-burst { animation: burstFloat 0.95s ease-out forwards; }
+    .anim-spin { animation: spinStars 2.5s linear infinite; transform-origin: 70px 18px; }
+
+    .svg-eyes {
+      transform-origin: center 54px;
+      animation: blinkEyes 4s infinite;
+    }
+
+    /* Speech Bubble Tail */
+    .speech-bubble {
+      position: relative;
+      border: 3px solid #1A1A2E;
+      box-shadow: 3px 3px 0px #1A1A2E;
+      border-radius: 1rem;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: inherit;
+      border-right: 3px solid #1A1A2E;
+      border-bottom: 3px solid #1A1A2E;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].comic-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      border: 2.5px solid var(--border-color);
+      background: var(--bg-accent);
+    }
+    input[type="range"].comic-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--border-color);
+      cursor: pointer;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="halftone-overlay">
+
+  <!-- Clapperboard Scene Transition Overlay -->
+  <div id="clapper-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1A1A2E]/90 pointer-events-none">
+    <div class="text-center text-[#FFC93C] font-cartoon font-extrabold text-3xl sm:text-5xl tracking-wider px-6 py-4 border-4 border-[#FFC93C] rounded-2xl bg-[#1A1A2E] shadow-[8px_8px_0px_#FF6B35] anim-pop">
+      🎬 ACTION! ALL IS WELL! ✌️
+    </div>
+  </div>
+
+  <!-- Bablu Balz Camera Viewfinder Corners -->
+  <div id="viewfinder-frame" class="fixed inset-3 pointer-events-none z-20 opacity-45">
+    <div class="absolute top-0 left-0 w-9 h-9 border-t-4 border-l-4 border-[#00B4D8] rounded-tl-md"></div>
+    <div class="absolute top-0 right-0 w-9 h-9 border-t-4 border-r-4 border-[#00B4D8] rounded-tr-md"></div>
+    <div class="absolute bottom-0 left-0 w-9 h-9 border-b-4 border-l-4 border-[#00B4D8] rounded-bl-md"></div>
+    <div class="absolute bottom-0 right-0 w-9 h-9 border-b-4 border-r-4 border-[#00B4D8] rounded-br-md"></div>
+  </div>
+
+  <!-- Dynamic Theme Background Doodles -->
+  <div id="theme-bg-doodles" class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-25"></div>
+
+  <!-- Floating Guilt Burst Particles Layer -->
+  <div id="burst-layer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-14 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- Custom Comic Modal (Replaces alert/confirm) -->
+  <div id="comic-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 p-4 backdrop-blur-sm">
+    <div class="comic-card max-w-md w-full p-6 anim-pop relative">
+      <div id="comic-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ANIMATED NANBAN BREAKING NEWS TICKER MARQUEE              -->
+  <!-- ========================================================= -->
+  <div class="relative z-30 bg-[#1A1A2E] text-[#FFC93C] border-b-4 border-[#FF6B35] py-1.5 overflow-hidden text-xs sm:text-sm font-cartoon font-bold">
+    <div class="marquee-track">
+      <div class="flex items-center gap-8 pr-8">
+        <span>🚨 BREAKING: Krish Bro left the squad chat on "Seen" for 48 hours, then sent 1 random reel...</span>
+        <span>🏏 CRICKET ALERT: Sunday 6 AM turf waited for Baby Batsman — only his "woke up late" text arrived!</span>
+        <span>🏍️ CRUISER UPDATE: Gentle Hero is ready for a midnight ride, Bablu Balz has his camera charged!</span>
+        <span>💑 GF PRIORITY VIP: Booking an appointment with Krish Bro now requires 3 business days notice!</span>
+        <span>🎬 NANBAN RULE #1: Even a 0% chance Goa trip deserves a courtesy call da!</span>
+      </div>
+      <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+        <span>🚨 BREAKING: Krish Bro left the squad chat on "Seen" for 48 hours, then sent 1 random reel...</span>
+        <span>🏏 CRICKET ALERT: Sunday 6 AM turf waited for Baby Batsman — only his "woke up late" text arrived!</span>
+        <span>🏍️ CRUISER UPDATE: Gentle Hero is ready for a midnight ride, Bablu Balz has his camera charged!</span>
+        <span>💑 GF PRIORITY VIP: Booking an appointment with Krish Bro now requires 3 business days notice!</span>
+        <span>🎬 NANBAN RULE #1: Even a 0% chance Goa trip deserves a courtesy call da!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: NANBAN SQUAD GATE (LOGIN & CHARACTER SELECTION)   -->
+  <!-- ========================================================= -->
+  <section id="login-gate" class="relative z-10 min-h-[calc(100vh-40px)] flex flex-col items-center justify-center p-4 sm:p-8">
+    <!-- Nanban Header -->
+    <div class="text-center max-w-3xl mb-7 anim-pop">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-3 border-[#1A1A2E] bg-[#FFC93C] text-[#1A1A2E] font-cartoon font-bold text-xs sm:text-sm shadow-[3px_3px_0px_#1A1A2E] mb-4">
+        <span>🎬</span> NANBAN SQUAD EDITION • ALL IS WELL! <span>✌️</span>
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#1A1A2E] drop-shadow-[4px_4px_0px_#FFC93C]">
+        NANBAN SQUAD HQ
+      </h1>
+      <p class="mt-2 text-base sm:text-xl font-bold text-[#FF6B35] font-cartoon">
+        3 Friends • 1 Chaotic Workspace • Live Guilt Meter for Krish Bro
+      </p>
+    </div>
+
+    <!-- Shaking Alarm Banner for Krish Bro Lock -->
+    <div id="gate-alarm-banner" class="hidden max-w-2xl w-full mb-5 p-3.5 rounded-2xl border-3 border-[#1A1A2E] bg-[#FF6B35] text-white font-cartoon font-bold text-center shadow-[4px_4px_0px_#1A1A2E]">
+      🚨 ACCESS DENIED! Nice try! Only the real Baby Batsman can enter!
+    </div>
+
+    <!-- 3 Chunky Character Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl w-full">
+
+      <!-- CHARACTER 1: BABLU BALZ -->
+      <div class="comic-card comic-card-hover p-6 flex flex-col items-center text-center bg-[#FFFBEB] relative">
+        <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00B4D8] text-white border-2 border-[#1A1A2E]">
+          CHAR 1
+        </span>
+        <div id="gate-avatar-bablu" class="w-36 h-36 mb-3 anim-bounce"></div>
+        <h2 class="text-2xl font-bold text-[#1A1A2E]">Bablu Balz</h2>
+        <p class="text-xs font-code bg-[#1A1A2E] text-[#00B4D8] px-2.5 py-1 rounded-md mt-1">
+          &lt;/&gt; Chill Photographer 🕶️📸
+        </p>
+        <p class="text-sm text-[#4B5563] mt-3 mb-5">
+          Cooling glass legend. Loves beach sunsets, clean code, and keeping receipts on Krish Bro's cancelled plans.
+        </p>
+        <button onclick="loginAs('bablu')" class="comic-btn w-full py-3 px-4 bg-[#00B4D8] text-white font-bold text-base mt-auto">
+          Continue as Bablu Balz 🕶️
+        </button>
+      </div>
+
+      <!-- CHARACTER 2: GENTLE HERO -->
+      <div class="comic-card comic-card-hover p-6 flex flex-col items-center text-center bg-[#FFFBEB] relative">
+        <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1A1A2E] text-[#FFC93C] border-2 border-[#1A1A2E]">
+          CHAR 2
+        </span>
+        <div id="gate-avatar-gentle" class="w-36 h-36 mb-3 anim-bounce" style="animation-delay: 0.25s;"></div>
+        <h2 class="text-2xl font-bold text-[#1A1A2E]">Gentle Hero</h2>
+        <p class="text-xs font-bold bg-[#1A1A2E] text-[#FFC93C] px-2.5 py-1 rounded-md mt-1">
+          🏍️ Cruiser Rider • Biker Jacket Swag
+        </p>
+        <p class="text-sm text-[#4B5563] mt-3 mb-5">
+          Midnight vigilante aura, Royal Enfield Meteor cruiser thump, leather jacket ready, and always down for a ride.
+        </p>
+        <button onclick="loginAs('gentle')" class="comic-btn w-full py-3 px-4 bg-[#1A1A2E] text-[#FFC93C] font-bold text-base mt-auto">
+          Continue as Gentle Hero 🏍️
+        </button>
+      </div>
+
+      <!-- CHARACTER 3: KRISH BRO (LOCKED FOR FRIENDS) -->
+      <div id="krish-gate-card" class="comic-card comic-card-hover p-6 flex flex-col items-center text-center bg-[#FEF2F2] relative">
+        <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#E11D48] text-white border-2 border-[#1A1A2E]">
+          🔒 NO ENTRY
+        </span>
+        <div id="gate-avatar-krish" class="w-36 h-36 mb-3 anim-bounce" style="animation-delay: 0.5s;"></div>
+        <h2 class="text-2xl font-bold text-[#1A1A2E]">Krish Bro</h2>
+        <p class="text-xs font-bold bg-[#E11D48] text-white px-2.5 py-1 rounded-md mt-1">
+          🏏 Baby Batsman • Red Suit Legend
+        </p>
+        <div class="flex flex-wrap justify-center gap-1 mt-3 mb-4">
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFC93C] text-[#1A1A2E] border border-[#1A1A2E]">Weekend Cricket Ghoster</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#E11D48] border border-[#1A1A2E]">Never Calls First</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2EC4B6] text-[#1A1A2E] border border-[#1A1A2E]">GF Priority VIP</span>
+        </div>
+        <button onclick="triggerKrishLockAlarm()" class="comic-btn w-full py-3 px-4 bg-[#FF6B35] text-white font-bold text-base">
+          Try Logging In as Krish Bro 🔒
+        </button>
+        <button onclick="openKrishPinModal()" class="mt-3 text-xs font-bold underline text-[#4B5563] hover:text-[#E11D48] cursor-pointer">
+          Secret VIP PIN (Krish Bro Only) 🔑
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Bottom Controls on Gate -->
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <button onclick="shareInviteLink()" class="comic-btn px-4 py-1.5 text-xs font-bold bg-[#2EC4B6] text-[#1A1A2E]">
+        🔗 Share Invite Link
+      </button>
+      <button onclick="toggleSound()" id="gate-sound-btn" class="comic-btn px-3.5 py-1.5 text-xs font-bold bg-white text-[#1A1A2E]">
+        🔊 Comic SFX: ON
+      </button>
+      <button onclick="confirmResetDemo()" class="comic-btn px-3.5 py-1.5 text-xs font-bold bg-[#FFC93C] text-[#1A1A2E]">
+        🔄 Reset Demo Data
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: MAIN COLLABORATIVE WORKSPACE                      -->
+  <!-- ========================================================= -->
+  <div id="workspace-app" class="hidden relative z-10 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 border-b-4 border-[var(--border-color)] bg-[var(--bg-card)] px-3 sm:px-6 py-3 shadow-md">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <!-- Active Character Badge -->
+        <div class="flex items-center gap-3">
+          <div id="header-avatar" class="w-12 h-12 rounded-xl border-2 border-[var(--border-color)] bg-[var(--bg-accent)] overflow-hidden flex items-center justify-center shrink-0"></div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="header-char-name" class="text-lg sm:text-xl font-bold leading-tight">Bablu Balz</h2>
+              <span id="header-char-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border-2 border-[var(--border-color)] bg-[var(--bg-accent)] text-[#1A1A2E]">
+                Chill Photographer
+              </span>
+              <span id="sync-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2EC4B6] text-[#1A1A2E] border border-[#1A1A2E]">
+                ⚡ Live Ready
+              </span>
+            </div>
+            <p id="header-char-tagline" class="text-xs opacity-80 font-code"></p>
+          </div>
+        </div>
+
+        <!-- Header Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="shareInviteLink()" class="comic-btn px-3 py-1.5 text-xs font-bold bg-[#2EC4B6] text-[#1A1A2E]" title="Copy URL to send to friends">
+            🔗 Share Invite Link
+          </button>
+          <button onclick="toggleSound()" id="header-sound-btn" class="comic-btn px-2.5 py-1.5 text-xs font-bold bg-[var(--bg-accent)] text-[#1A1A2E]" title="Toggle Comic Sound Effects">
+            🔊 SFX
+          </button>
+          <button onclick="switchCharacter()" class="comic-btn px-3.5 py-1.5 text-xs sm:text-sm font-bold bg-[var(--primary)] text-white">
+            🔄 Switch
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Tab Workspace Bar -->
+      <nav class="max-w-7xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="switchTab('guilt')" id="tab-btn-guilt" class="tab-btn comic-btn px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5">
+          🚨 Guilt Trip Krish Bro
+          <span id="nav-guilt-pill" class="px-1.5 py-0.5 text-[10px] rounded-full bg-[#E11D48] text-white border border-[#1A1A2E]">0%</span>
+        </button>
+        <button onclick="switchTab('notes')" id="tab-btn-notes" class="tab-btn comic-btn px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5">
+          📝 My Notes &amp; Reminders
+        </button>
+        <button onclick="switchTab('goals')" id="tab-btn-goals" class="tab-btn comic-btn px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5">
+          🎯 My Goals
+        </button>
+        <button onclick="switchTab('chat')" id="tab-btn-chat" class="tab-btn comic-btn px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5">
+          💬 Squad Group Chat
+        </button>
+        <button onclick="switchTab('trips')" id="tab-btn-trips" class="tab-btn comic-btn px-3.5 py-2 text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5">
+          🗺️ Events &amp; Trips
+        </button>
+      </nav>
+    </header>
+
+    <!-- MOBILE STICKY LIVE GUILT BAR (Visible on small screens across all tabs) -->
+    <div id="mobile-guilt-bar" onclick="switchTab('guilt')" class="lg:hidden sticky top-[116px] z-20 mx-3 mt-3 comic-card p-2.5 flex items-center justify-between gap-3 bg-[#FFFBEB] text-[#1A1A2E] cursor-pointer">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="mobile-krish-mini" class="w-11 h-11 shrink-0"></div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-cartoon font-bold">Krish Bro Live Guilt:</span>
+            <span id="mobile-guilt-pct" class="text-sm font-extrabold text-[#E11D48]">0%</span>
+          </div>
+          <p id="mobile-guilt-bubble" class="text-[11px] font-bold truncate opacity-80">All Is Well bro! I'm innocent!</p>
+        </div>
+      </div>
+      <div class="w-20 h-3.5 rounded-full border-2 border-[#1A1A2E] bg-gray-200 overflow-hidden shrink-0">
+        <div id="mobile-guilt-fill" class="h-full transition-all duration-300" style="width: 10%; background: linear-gradient(90deg, #2EC4B6, #FFC93C, #FF6B35, #E11D48);"></div>
+      </div>
+    </div>
+
+    <!-- Main Workspace Layout: Left Content + Right Persistent Live Krish Bro Side Stage (Desktop) -->
+    <div class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- MAIN TAB CONTENT AREA -->
+      <main class="lg:col-span-8 xl:col-span-9 min-w-0">
+
+        <!-- ===================================== -->
+        <!-- TAB 1: GUILT TRIP KRISH BRO           -->
+        <!-- ===================================== -->
+        <section id="tab-guilt" class="tab-panel hidden space-y-6 anim-tab">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold">🚨 Guilt Trip Krish Bro Arena</h2>
+              <p class="text-sm opacity-80">36+ varied friendship roasts! Watch Krish Bro react live on the side!</p>
+            </div>
+            <button onclick="confirmMercyReset()" class="comic-btn px-3.5 py-1.5 text-xs font-bold bg-[#FFC93C] text-[#1A1A2E]">
+              🕊️ Reset Meter (Mercy)
+            </button>
+          </div>
+
+          <!-- FRIENDS MODE: Spin Roulette + Custom Composer -->
+          <div id="friends-guilt-controls" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Slot-Machine Random Guilt Question -->
+            <div class="comic-card p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 class="text-xl font-bold">🎰 Spin Random Guilt Question</h3>
+                <p class="text-xs opacity-80 mt-0.5">Pulls from all 36+ generic friendship scenarios!</p>
+              </div>
+              <div id="random-guilt-box" class="p-4 rounded-xl border-3 border-dashed border-[var(--border-color)] bg-[var(--bg-accent)] text-[#1A1A2E] min-h-[110px] flex items-center justify-center text-center font-bold text-sm sm:text-base">
+                Tap "Spin Question" to roll a fresh guilt trip for Krish Bro!
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="spinRandomGuilt()" class="comic-btn flex-1 py-2.5 px-3 bg-[#FFC93C] text-[#1A1A2E] font-bold text-sm">
+                  🎰 Spin Question
+                </button>
+                <button onclick="fireRolledGuilt()" id="btn-fire-rolled" disabled class="comic-btn flex-1 py-2.5 px-3 bg-[#FF6B35] text-white font-bold text-sm disabled:opacity-50">
+                  🔥 Fire Guilt!
+                </button>
+              </div>
+            </div>
+
+            <!-- Custom Guilt Trip Composer -->
+            <form onsubmit="submitCustomGuilt(event)" class="comic-card p-5 space-y-3">
+              <div>
+                <h3 class="text-xl font-bold">💣 Custom Guilt Trip</h3>
+                <p class="text-xs opacity-80 mt-0.5">Type your own roast &amp; pick the guilt power!</p>
+              </div>
+              <textarea id="custom-guilt-text" rows="3" required placeholder="e.g., Bro you didn't even call us for a fake Goa trip that we'd cancel anyway!" class="comic-input w-full p-3 text-sm"></textarea>
+              <div class="grid grid-cols-2 gap-2">
+                <select id="custom-guilt-power" class="comic-input px-2.5 py-2 text-xs sm:text-sm font-bold">
+                  <option value="5">👉 Light Poke (+5)</option>
+                  <option value="10" selected>🎭 Classic Guilt (+10)</option>
+                  <option value="15">🔥 Heavy Roast (+15)</option>
+                  <option value="20">☢️ Full Nanban Drama (+20)</option>
+                </select>
+                <button type="submit" class="comic-btn py-2 px-3 bg-[#00B4D8] text-white font-bold text-sm">
+                  🚀 Launch!
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- KRISH BRO VIP MODE: Appeal to Third Umpire / Damage Control -->
+          <div id="krish-vip-controls" class="hidden comic-card p-5 space-y-4 bg-[#FEF2F2] text-[#1A1A2E]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-2xl font-bold text-[#E11D48]">📺 Krish Bro VIP: Appeal to Third Umpire</h3>
+                <p class="text-xs sm:text-sm font-bold opacity-80">Defend yourself or risk getting caught lying!</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#FFC93C] border-2 border-[#1A1A2E]">BABY BATSMAN VIP 🏏</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <form onsubmit="submitKrishExcuse(event)" class="space-y-2.5">
+                <input id="krish-excuse-input" type="text" required placeholder="e.g., Signal issue macha! I was literally about to call!" class="comic-input w-full px-3 py-2 text-sm bg-white" />
+                <button type="submit" class="comic-btn w-full py-2.5 bg-[#00B4D8] text-white font-bold text-sm">
+                  📢 Drop Official Excuse (-8 Guilt)
+                </button>
+              </form>
+              <div class="p-3.5 rounded-xl border-3 border-dashed border-[#1A1A2E] bg-white flex flex-col justify-between gap-2 text-center">
+                <div id="third-umpire-screen" class="font-cartoon font-bold text-sm text-[#1A1A2E]">
+                  📺 DRS READY: NOT OUT (-15) or CAUGHT LYING (+10)!
+                </div>
+                <button onclick="spinThirdUmpire()" class="comic-btn w-full py-2 bg-[#16A34A] text-white font-bold text-sm">
+                  📺 Spin Third Umpire!
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- FILTERABLE 36+ GUILT QUESTION BANK -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xl font-bold">🎯 Quick-Fire Question Bank (36 Scenarios)</h3>
+            </div>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="guilt-cat-bar">
+              <button onclick="setGuiltCategory('all')" id="gcat-all" class="gcat-btn comic-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap">🌟 All (36)</button>
+              <button onclick="setGuiltCategory('trips')" id="gcat-trips" class="gcat-btn comic-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap">🗺️ Fake Trips</button>
+              <button onclick="setGuiltCategory('cricket')" id="gcat-cricket" class="gcat-btn comic-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap">🏏 Cricket Ghosting</button>
+              <button onclick="setGuiltCategory('gf')" id="gcat-gf" class="gcat-btn comic-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap">💑 GF Priority</button>
+              <button onclick="setGuiltCategory('movies')" id="gcat-movies" class="gcat-btn comic-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap">🎬 Movies</button>
+              <button onclick="setGuiltCategory('planning')" id="gcat-planning" class="gcat-btn comic-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap">📅 Zero Initiation</button>
+              <button onclick="setGuiltCategory('ignoring')" id="gcat-ignoring" class="gcat-btn comic-btn px-3 py-1.5 text-xs font-bold whitespace-nowrap">📵 Never Calls First</button>
+            </div>
+            <div id="guilt-bank-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Live Guilt Wall / History -->
+          <div class="space-y-3">
+            <h3 class="text-xl font-bold">📜 Live Guilt Wall (Roast History)</h3>
+            <div id="guilt-feed-list" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- TAB 2: MY NOTES & REMINDERS (PRIVATE) -->
+        <!-- ===================================== -->
+        <section id="tab-notes" class="tab-panel hidden space-y-5 anim-tab">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold">📝 My Notes &amp; Reminders</h2>
+              <p class="text-sm opacity-80">Private to your character — organize Day, Week &amp; Month.</p>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="setNotePeriod('day')" id="note-sub-day" class="comic-btn px-3.5 py-1.5 text-xs sm:text-sm font-bold">Day</button>
+              <button onclick="setNotePeriod('week')" id="note-sub-week" class="comic-btn px-3.5 py-1.5 text-xs sm:text-sm font-bold">Week</button>
+              <button onclick="setNotePeriod('month')" id="note-sub-month" class="comic-btn px-3.5 py-1.5 text-xs sm:text-sm font-bold">Month</button>
+            </div>
+          </div>
+
+          <form onsubmit="addNote(event)" class="comic-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-6">
+              <label class="block text-xs font-bold mb-1">Reminder / Note</label>
+              <input id="note-title" type="text" required placeholder="Type your reminder here..." class="comic-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold mb-1">Priority</label>
+              <select id="note-priority" class="comic-input w-full px-2.5 py-2 text-sm font-bold">
+                <option value="Chill">😎 Chill</option>
+                <option value="Urgent">🔥 Urgent</option>
+                <option value="Squad Duty">🚨 Squad Duty</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="comic-btn w-full py-2 px-3 bg-[var(--primary)] text-white font-bold text-sm">
+                + Add Note
+              </button>
+            </div>
+          </form>
+
+          <div id="notes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- TAB 3: MY GOALS (PRIVATE)             -->
+        <!-- ===================================== -->
+        <section id="tab-goals" class="tab-panel hidden space-y-6 anim-tab">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold">🎯 My Goals Tracker</h2>
+            <p class="text-sm opacity-80">Slide to 100% for a Nanban celebration pop!</p>
+          </div>
+
+          <form onsubmit="addGoal(event)" class="comic-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-6">
+              <label class="block text-xs font-bold mb-1">Goal Title</label>
+              <input id="goal-title" type="text" required placeholder="e.g., Shoot 50 beach sunset frames..." class="comic-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold mb-1">Goal Type</label>
+              <select id="goal-type" class="comic-input w-full px-3 py-2 text-sm font-bold">
+                <option value="short">⚡ Short-Term</option>
+                <option value="long">🏔️ Long-Term</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="comic-btn w-full py-2 px-3 bg-[var(--primary)] text-white font-bold text-sm">
+                + Add Goal
+              </button>
+            </div>
+          </form>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <h3 class="text-xl font-bold mb-3">⚡ Short-Term Goals</h3>
+              <div id="short-goals-list" class="space-y-4"></div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold mb-3">🏔️ Long-Term Goals</h3>
+              <div id="long-goals-list" class="space-y-4"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- TAB 4: SQUAD GROUP CHAT (SHARED)      -->
+        <!-- ===================================== -->
+        <section id="tab-chat" class="tab-panel hidden space-y-4 anim-tab">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-bold">💬 Squad Group Chat</h2>
+              <p class="text-sm opacity-80">Bablu Balz, Gentle Hero &amp; Krish Bro — live banter &amp; instant guilt pings!</p>
+            </div>
+            <label class="comic-btn px-3 py-1.5 bg-[var(--bg-accent)] text-[#1A1A2E] text-xs font-bold flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="toggle-krish-bot" checked class="w-4 h-4 accent-[#E11D48]" />
+              <span>🤖 Auto Krish Bro Excuse Bot</span>
+            </label>
+          </div>
+
+          <div class="comic-card flex flex-col h-[520px] overflow-hidden">
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+            <!-- Quick Comic Sticker Bar + Direct GUILT +10 Button -->
+            <div class="px-3 py-2 border-t-2 border-[var(--border-color)] bg-[var(--bg-accent)] flex gap-2 overflow-x-auto no-scrollbar">
+              <button onclick="chatPingGuilt()" class="comic-btn px-3 py-1 text-xs font-bold bg-[#E11D48] text-white whitespace-nowrap">🚨 GUILT +10!</button>
+              <button onclick="sendQuickSticker('ALL IS WELL! ✌️')" class="comic-btn px-2.5 py-1 text-xs font-bold bg-white text-[#1A1A2E] whitespace-nowrap">ALL IS WELL! ✌️</button>
+              <button onclick="sendQuickSticker('WHERE ARE YOU DA?! 📞')" class="comic-btn px-2.5 py-1 text-xs font-bold bg-white text-[#1A1A2E] whitespace-nowrap">WHERE ARE YOU DA?! 📞</button>
+              <button onclick="sendQuickSticker('TURF AT 6AM! 🏏')" class="comic-btn px-2.5 py-1 text-xs font-bold bg-white text-[#1A1A2E] whitespace-nowrap">TURF AT 6AM! 🏏</button>
+              <button onclick="sendQuickSticker('TRIP CANCELLED AGAIN 😂')" class="comic-btn px-2.5 py-1 text-xs font-bold bg-white text-[#1A1A2E] whitespace-nowrap">TRIP CANCELLED 😂</button>
+              <button onclick="sendQuickSticker('SEEN-ZONED! 👀')" class="comic-btn px-2.5 py-1 text-xs font-bold bg-white text-[#1A1A2E] whitespace-nowrap">SEEN-ZONED! 👀</button>
+            </div>
+
+            <form onsubmit="sendChatMessage(event)" class="p-3 border-t-3 border-[var(--border-color)] flex gap-2 bg-[var(--bg-card)]">
+              <input id="chat-input" type="text" required placeholder="Drop a message in the squad chat..." class="comic-input flex-1 px-3 py-2 text-sm" />
+              <button type="submit" class="comic-btn px-5 py-2 bg-[var(--primary)] text-white font-bold text-sm">
+                Send ➤
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ===================================== -->
+        <!-- TAB 5: EVENTS & TRIP PLANNER (SHARED) -->
+        <!-- ===================================== -->
+        <section id="tab-trips" class="tab-panel hidden space-y-6 anim-tab">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold">🗺️ Events &amp; Trip Planner</h2>
+            <p class="text-sm opacity-80">Plan Trips, Movie Nights, Cricket Matches &amp; Cruiser Rides!</p>
+          </div>
+
+          <form onsubmit="addTrip(event)" class="comic-card p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-bold mb-1">Event / Trip Title</label>
+              <input id="trip-title" type="text" required placeholder="e.g., Sunday 6AM Turf Cricket" class="comic-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold mb-1">Destination</label>
+              <input id="trip-dest" type="text" required placeholder="e.g., Goa / Marina Turf" class="comic-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold mb-1">Date</label>
+              <input id="trip-date" type="date" required class="comic-input w-full px-2.5 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-bold mb-1">Event Type</label>
+              <select id="trip-vibe" class="comic-input w-full px-2.5 py-2 text-sm font-bold">
+                <option value="Trip 🏖️">Trip 🏖️</option>
+                <option value="Cricket Match 🏏">Cricket Match 🏏</option>
+                <option value="Movie Night 🎬">Movie Night 🎬</option>
+                <option value="Cruiser Ride 🏍️">Cruiser Ride 🏍️</option>
+                <option value="Chill Hangout ☕">Chill Hangout ☕</option>
+              </select>
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-xs font-bold mb-1">Budget</label>
+              <input id="trip-budget" type="text" placeholder="e.g., ₹1,200 / person" class="comic-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-xs font-bold mb-1">Notes</label>
+              <input id="trip-notes" type="text" placeholder="e.g., Call Krish Bro 10 times so he wakes up!" class="comic-input w-full px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-3">
+              <button type="submit" class="comic-btn w-full py-2 px-3 bg-[var(--primary)] text-white font-bold text-sm">
+                + Create Event
+              </button>
+            </div>
+          </form>
+
+          <div id="trips-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+      </main>
+
+      <!-- ========================================================= -->
+      <!-- PERSISTENT LIVE KRISH BRO + GUILT METER SIDE STAGE        -->
+      <!-- ========================================================= -->
+      <aside id="krish-side-stage" class="lg:col-span-4 xl:col-span-3 lg:sticky lg:top-[132px] space-y-4">
+        <div class="comic-card p-5 bg-[#FFFBEB] text-[#1A1A2E] text-center space-y-3 relative overflow-hidden">
+          <!-- Siren Flash Header when Guilt >= 71% -->
+          <div id="side-siren-banner" class="hidden -mx-5 -mt-5 mb-2 py-1.5 bg-[#E11D48] text-white font-cartoon font-bold text-xs tracking-wider animate-pulse">
+            🚨 GUILT EMERGENCY ALERT! 🚨
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-cartoon font-bold px-2.5 py-0.5 rounded-full bg-[#E11D48] text-white border-2 border-[#1A1A2E]">LIVE GUILT METER</span>
+            <span id="guilt-percent-text" class="text-2xl font-extrabold font-cartoon text-[#E11D48]">0%</span>
+          </div>
+
+          <!-- Dynamic Speech Bubble -->
+          <div id="krish-speech-bubble" class="speech-bubble bg-white px-3 py-2 text-xs sm:text-sm font-cartoon font-bold text-[#1A1A2E] anim-pop">
+            "All Is Well bro! I'm innocent!"
+          </div>
+
+          <!-- Reactive Red-Suited Krish Bro Cartoon Avatar -->
+          <div id="reactive-krish-avatar" class="w-44 h-44 mx-auto anim-bounce"></div>
+
+          <!-- Funny Tags -->
+          <div class="flex flex-wrap justify-center gap-1">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E11D48] text-white border border-[#1A1A2E]">Baby Batsman 🏏</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFC93C] text-[#1A1A2E] border border-[#1A1A2E]">Never Calls First</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2EC4B6] text-[#1A1A2E] border border-[#1A1A2E]">Trip Canceller Pro</span>
+          </div>
+
+          <!-- Guilt Gauge Bar -->
+          <div id="guilt-bar-shell" class="w-full h-7 rounded-full border-3 border-[#1A1A2E] bg-gray-200 overflow-hidden p-0.5">
+            <div id="guilt-bar-fill" class="h-full rounded-full transition-all duration-500" style="width: 10%; background: linear-gradient(90deg, #2EC4B6, #FFC93C, #FF6B35, #E11D48);"></div>
+          </div>
+
+          <div id="guilt-tier-badge" class="text-xs font-cartoon font-bold px-3 py-1.5 rounded-xl border-2 border-[#1A1A2E] bg-[#FFC93C] text-[#1A1A2E]">
+            0–20% Smug &amp; Chill 😎
+          </div>
+
+          <!-- Quick +5 / +10 Guilt Buttons right on the side widget (hidden for Krish Bro VIP) -->
+          <div id="side-quick-guilt-btns" class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="quickSideGuilt(5, 'Quick side-poke: Call your friends first da! 📞')" class="comic-btn py-1.5 text-xs font-bold bg-[#FFC93C] text-[#1A1A2E]">
+              👉 +5% Poke
+            </button>
+            <button onclick="quickSideGuilt(10, 'Instant +10% Guilt! Where is our biryani treat?! 🍛')" class="comic-btn py-1.5 text-xs font-bold bg-[#FF6B35] text-white">
+              🔥 +10% Roast
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: FIREBASE SYNC, SVGs, SFX & APP LOGIC          -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================
+    // 1. WEB AUDIO COMIC SFX (TOGGLEABLE)
+    // =========================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playSFX(type = 'pop') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (type === 'boing') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(200, now);
+          osc.frequency.exponentialRampToValueAtTime(540, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(300, now + 0.24);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === 'buzzer') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.linearRampToValueAtTime(105, now + 0.24);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now); osc.stop(now + 0.26);
+        } else if (type === 'cheer') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554, now + 0.08);
+          osc.frequency.setValueAtTime(659, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now); osc.stop(now + 0.32);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('gate-sound-btn').textContent = soundEnabled ? '🔊 Comic SFX: ON' : '🔇 Comic SFX: OFF';
+      document.getElementById('header-sound-btn').textContent = soundEnabled ? '🔊 SFX' : '🔇 Muted';
+      if (soundEnabled) playSFX('pop');
+    }
+
+    // =========================================================
+    // 2. CHARACTERS & 36+ VARIED GENERIC GUILT QUESTIONS
+    // =========================================================
+    const CHARACTERS = {
+      bablu: {
+        id: 'bablu',
+        name: 'Bablu Balz',
+        badge: 'Chill Photographer',
+        tagline: '</> shooting golden-hour beach frames & roasting Krish Bro 🕶️📸',
+        themeClass: 'theme-bablu',
+        bubbleBg: '#E0F7FA',
+        bubbleBorder: '#00B4D8'
+      },
+      gentle: {
+        id: 'gentle',
+        name: 'Gentle Hero',
+        badge: 'Cruiser Rider',
+        tagline: '🏍️ Midnight vigilante • Royal Enfield Meteor thump • Leather jacket',
+        themeClass: 'theme-gentle',
+        bubbleBg: '#FEF3C7',
+        bubbleBorder: '#D97706'
+      },
+      krish: {
+        id: 'krish',
+        name: 'Krish Bro',
+        badge: 'Baby Batsman',
+        tagline: '🏏 Red-Suit Baby Batsman • Weekend Cricket Ghoster • Never Calls First',
+        themeClass: 'theme-krish',
+        bubbleBg: '#FFE4E6',
+        bubbleBorder: '#E11D48'
+      }
+    };
+
+    const GUILT_BANK = [
+      // 1. Fake Trips & Not Calling (6)
+      { cat: 'trips', text: "You didn't even call us for a fake Goa plan that we'd cancel anyway—hurtful bro. 🗺️", power: 10 },
+      { cat: 'trips', text: "Even a 0% chance trip deserves a courtesy invite! Why didn't you call us?! 📞", power: 10 },
+      { cat: 'trips', text: "Remember when we planned 14 trips and went on 0? At least WE called you! 🚗💨", power: 12 },
+      { cat: 'trips', text: "You could've at least pretended to invite us on a weekend road trip, da! 🛣️", power: 8 },
+      { cat: 'trips', text: "Friends call friends to plan impossible trips. Krish Bro doesn't even do the fake planning! 😂", power: 12 },
+      { cat: 'trips', text: "If we ever actually go on a trip, Krish Bro will cancel 10 minutes before departure! 🎒❌", power: 15 },
+
+      // 2. Cricket & Turf Ghosting (6)
+      { cat: 'cricket', text: "Sunday 6 AM cricket ground waited for Baby Batsman... only your 'woke up late' text showed up. 🏏", power: 12 },
+      { cat: 'cricket', text: "Why do you vanish right when we need an 11th player for the match?! 🏃‍♂️💨", power: 12 },
+      { cat: 'cricket', text: "Claims to be a pro batsman, ghosts the turf booking every single weekend! 🏏👻", power: 15 },
+      { cat: 'cricket', text: "Are you retired hurt from friendship cricket too, Baby Batsman?! 🤕🏏", power: 10 },
+      { cat: 'cricket', text: "Insisted on batting first, got bowled for a duck, and hasn't shown up to play since! 🦆", power: 15 },
+      { cat: 'cricket', text: "We booked the floodlight turf and Krish Bro suddenly developed a 'hamstring pull' on his sofa! 🛋️", power: 12 },
+
+      // 3. Spending More Time with GFs (6)
+      { cat: 'gf', text: "24 hours in a day: 23 hours with GF, 59 minutes sleeping, 1 minute ignoring the boys. ⏰💑", power: 15 },
+      { cat: 'gf', text: "Do we need to book an appointment through your girlfriend's calendar to see you?! 📅", power: 15 },
+      { cat: 'gf', text: "Boys night? 'Busy bro.' Random café date? Instant teleportation! ☕⚡", power: 12 },
+      { cat: 'gf', text: "Forgot the homies the second relationship mode unlocked! 🔓💔", power: 12 },
+      { cat: 'gf', text: "Phone is on silent for the squad, but rings like a fire alarm for one specific person! 📱🔔", power: 10 },
+      { cat: 'gf', text: "Even Nanban's Silencer spent more time with his friends than Krish Bro does now! 🎬", power: 10 },
+
+      // 4. Movie Night Betrayals (6)
+      { cat: 'movies', text: "First Day First Show ticket went to waste because Krish Bro 'had plans'. 🎬🎟️", power: 15 },
+      { cat: 'movies', text: "Watched the big movie without the squad—literal friendship betrayal! 🍿🚨", power: 15 },
+      { cat: 'movies', text: "We asked for a movie 3 weeks in advance and you still said 'let me check'! 🗓️", power: 10 },
+      { cat: 'movies', text: "Promised to book the corner seats, then disappeared till the interval! 🎥💨", power: 12 },
+      { cat: 'movies', text: "Says 'let's watch it on OTT later' every single time we plan a theatre outing! 📺", power: 8 },
+      { cat: 'movies', text: "Posted a movie story from the theatre after telling the boys you were 'sick at home'! 📸🕵️", power: 20 },
+
+      // 5. Zero Plan Initiation (6)
+      { cat: 'planning', text: "When was the last time YOU suggested a hangout instead of waiting for someone else?! 🤔", power: 12 },
+      { cat: 'planning', text: "Your entire contribution to trip planning is reacting with a 👍 and disappearing! 👻", power: 10 },
+      { cat: 'planning', text: "If we stop planning, will we ever meet again in this decade?! ⏳", power: 15 },
+      { cat: 'planning', text: "Zero plans initiated since 2023—yet first to complain 'we never hang out!' 😂", power: 12 },
+      { cat: 'planning', text: "We asked you to pick ONE restaurant and you left the group chat on mute! 🍛🔇", power: 10 },
+      { cat: 'planning', text: "Initiating a squad plan is not illegal, Krish Bro—try it once! 🚨", power: 8 },
+
+      // 6. Ignoring Friends & Never Calling First (6)
+      { cat: 'ignoring', text: "Does your phone only receive incoming calls or is the dial button broken?! 📞❌", power: 12 },
+      { cat: 'ignoring', text: "Left the group on Seen for 3 days, then sent one random reel! 👀🎬", power: 12 },
+      { cat: 'ignoring', text: "If we don't call you first, do you even remember our names?! 🧠", power: 15 },
+      { cat: 'ignoring', text: "You treat other friends like VIPs and leave us on 'will call back in 5 mins' since 2024! ⏳", power: 15 },
+      { cat: 'ignoring', text: "Online on Instagram, online on WhatsApp, somehow invisible to the Nanban squad! 🫥", power: 12 },
+      { cat: 'ignoring', text: "Missed 4 calls from us, didn't call back, and texted 'sup' two weeks later! 💀", power: 15 }
+    ];
+
+    const KRISH_BOT_EXCUSES = [
+      "Wait da, I was literally about to call you guys! 📞😅",
+      "Signal issue macha! Ask my network provider! 📶",
+      "Okay okay NEXT weekend trip pakka!! 100% confirmed! 🗺️",
+      "My phone was on charging in the other room da! 🔋",
+      "Baby Batsman needed rest before a big innings! 🏏😴",
+      "Aiyo bro, I didn't see the notification! Biryani on me next time! 🍛😭"
+    ];
+
+    // =========================================================
+    // 3. CHUNKY BOB-THE-BUILDER-STYLE SVG AVATARS
+    // =========================================================
+    function getAvatarSVG(charId, guiltLevel = 0) {
+      if (charId === 'bablu') {
+        // CHAR 1: BABLU BALZ (Cooling Glass Guy, Camera Strap, Beach/Coder Hoodie)
+        return `
+        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-[3px_3px_0px_#1A1A2E]">
+          <circle cx="70" cy="70" r="62" fill="#00B4D8" stroke="#1A1A2E" stroke-width="4"/>
+          <circle cx="106" cy="30" r="11" fill="#FFC93C" stroke="#1A1A2E" stroke-width="3"/>
+          <path d="M26 126 C26 92, 114 92, 114 126 Z" fill="#2EC4B6" stroke="#1A1A2E" stroke-width="4"/>
+          <!-- Camera Strap & Chunky Camera -->
+          <path d="M46 96 L58 122 M94 96 L82 122" stroke="#1A1A2E" stroke-width="4" stroke-linecap="round"/>
+          <rect x="55" y="108" width="30" height="20" rx="5" fill="#1A1A2E" stroke="#1A1A2E" stroke-width="3"/>
+          <circle cx="70" cy="118" r="6" fill="#00B4D8" stroke="#FFFFFF" stroke-width="2"/>
+          <!-- Head -->
+          <rect x="61" y="80" width="18" height="16" rx="6" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+          <circle cx="34" cy="58" r="9" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+          <circle cx="106" cy="58" r="9" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+          <rect x="38" y="24" width="64" height="64" rx="28" fill="#FDBA74" stroke="#1A1A2E" stroke-width="4"/>
+          <path d="M36 44 C36 18, 104 18, 104 44 C94 32, 78 34, 70 28 C60 34, 46 32, 36 44 Z" fill="#1A1A2E"/>
+          <!-- Cooling Glass Sunglasses -->
+          <rect x="40" y="45" width="27" height="18" rx="6" fill="#1A1A2E"/>
+          <rect x="73" y="45" width="27" height="18" rx="6" fill="#1A1A2E"/>
+          <line x1="67" y1="51" x2="73" y2="51" stroke="#1A1A2E" stroke-width="4"/>
+          <line x1="45" y1="50" x2="52" y2="58" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/>
+          <line x1="78" y1="50" x2="85" y2="58" stroke="#FFC93C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M54 71 Q70 84 86 71" fill="none" stroke="#1A1A2E" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      if (charId === 'gentle') {
+        // CHAR 2: GENTLE HERO (Cruiser Rider, Leather Jacket, Bat-Pin, Cruiser Handlebars — ZERO UMBRELLA)
+        return `
+        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-[3px_3px_0px_#1A1A2E]">
+          <circle cx="70" cy="70" r="62" fill="#111827" stroke="#FFC93C" stroke-width="4"/>
+          <!-- Cruiser Handlebars & Round Headlamp Glow -->
+          <path d="M20 86 Q44 72 70 78 Q96 72 120 86" fill="none" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="20" cy="86" r="5" fill="#FFC93C"/>
+          <circle cx="120" cy="86" r="5" fill="#FFC93C"/>
+          <!-- Dark Leather Biker Jacket -->
+          <path d="M26 126 C26 92, 114 92, 114 126 Z" fill="#1E293B" stroke="#FFC93C" stroke-width="3.5"/>
+          <path d="M50 94 L70 116 L90 94" fill="none" stroke="#94A3B8" stroke-width="3.5"/>
+          <!-- Geometric Bat-Wing Pin -->
+          <path d="M88 108 L84 104 L81 108 L76 106 L80 112 L88 115 L96 112 L100 106 L95 108 L92 104 Z" fill="#FFC93C"/>
+          <!-- Head -->
+          <rect x="61" y="78" width="18" height="16" rx="6" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+          <circle cx="36" cy="58" r="8" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+          <circle cx="104" cy="58" r="8" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+          <rect x="40" y="24" width="60" height="60" rx="26" fill="#FDBA74" stroke="#1A1A2E" stroke-width="4"/>
+          <path d="M38 46 C40 16, 100 16, 102 46 C88 34, 54 34, 38 46 Z" fill="#1A1A2E"/>
+          <rect x="46" y="26" width="48" height="12" rx="6" fill="#FFC93C" stroke="#1A1A2E" stroke-width="3"/>
+          <g class="svg-eyes">
+            <circle cx="56" cy="54" r="5" fill="#1A1A2E"/><circle cx="58" cy="52" r="1.8" fill="#FFF"/>
+            <circle cx="84" cy="54" r="5" fill="#1A1A2E"/><circle cx="86" cy="52" r="1.8" fill="#FFF"/>
+          </g>
+          <path d="M58 69 Q72 76 85 66" fill="none" stroke="#1A1A2E" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`;
+      }
+
+      // CHAR 3: KRISH BRO — RED SPIDER-MAN-INSPIRED SUIT + 5-STAGE REACTIVE EXPRESSIONS!
+      let faceSVG = '';
+      let extraSVG = '';
+
+      if (guiltLevel <= 20) {
+        // Stage 1: Smug & Chill
+        faceSVG = `
+          <g class="svg-eyes">
+            <circle cx="57" cy="56" r="5" fill="#1A1A2E"/><circle cx="59" cy="54" r="1.8" fill="#FFF"/>
+            <circle cx="83" cy="56" r="5" fill="#1A1A2E"/><circle cx="85" cy="54" r="1.8" fill="#FFF"/>
+          </g>
+          <path d="M56 70 Q70 80 84 69" fill="none" stroke="#1A1A2E" stroke-width="3.5" stroke-linecap="round"/>`;
+      } else if (guiltLevel <= 45) {
+        // Stage 2: Nervous Side-Eye + Sweat Drop
+        faceSVG = `
+          <circle cx="57" cy="56" r="5.5" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="60" cy="56" r="2.5" fill="#1A1A2E"/>
+          <circle cx="83" cy="56" r="5.5" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="86" cy="56" r="2.5" fill="#1A1A2E"/>
+          <path d="M58 72 Q70 69 82 72" fill="none" stroke="#1A1A2E" stroke-width="3.5" stroke-linecap="round"/>`;
+        extraSVG = `<path d="M98 40 Q104 50 98 54 Q92 50 98 40 Z" fill="#00B4D8" stroke="#1A1A2E" stroke-width="2"/>`;
+      } else if (guiltLevel <= 70) {
+        // Stage 3: Sweating & Shaking
+        faceSVG = `
+          <circle cx="57" cy="56" r="6.5" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="57" cy="56" r="2.5" fill="#1A1A2E"/>
+          <circle cx="83" cy="56" r="6.5" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="83" cy="56" r="2.5" fill="#1A1A2E"/>
+          <path d="M56 73 Q63 67 70 73 Q77 67 84 73" fill="none" stroke="#1A1A2E" stroke-width="3.5" stroke-linecap="round"/>`;
+        extraSVG = `
+          <path d="M40 42 Q35 52 40 56 Q45 52 40 42 Z" fill="#00B4D8" stroke="#1A1A2E" stroke-width="2"/>
+          <path d="M100 42 Q105 52 100 56 Q95 52 100 42 Z" fill="#00B4D8" stroke="#1A1A2E" stroke-width="2"/>`;
+      } else if (guiltLevel <= 90) {
+        // Stage 4: Full Panic + White Flag
+        faceSVG = `
+          <circle cx="57" cy="56" r="7" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="57" cy="56" r="2" fill="#1A1A2E"/>
+          <circle cx="83" cy="56" r="7" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="83" cy="56" r="2" fill="#1A1A2E"/>
+          <ellipse cx="70" cy="73" rx="7" ry="6" fill="#FF6B35" stroke="#1A1A2E" stroke-width="3"/>`;
+        extraSVG = `
+          <!-- Tiny White Flag -->
+          <line x1="112" y1="62" x2="112" y2="108" stroke="#1A1A2E" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M112 64 L132 70 L112 80 Z" fill="#FFFFFF" stroke="#1A1A2E" stroke-width="2.5"/>`;
+      } else {
+        // Stage 5: TOTAL MELTDOWN (Waterfall Tears + Spinning Stars!)
+        faceSVG = `
+          <path d="M50 52 L63 57 L50 61" fill="none" stroke="#1A1A2E" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M90 52 L77 57 L90 61" fill="none" stroke="#1A1A2E" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="70" cy="74" rx="9" ry="7" fill="#E11D48" stroke="#1A1A2E" stroke-width="3"/>`;
+        extraSVG = `
+          <!-- Waterfall Tears -->
+          <rect x="49" y="61" width="8" height="24" rx="4" fill="#00B4D8" opacity="0.85"/>
+          <rect x="83" y="61" width="8" height="24" rx="4" fill="#00B4D8" opacity="0.85"/>
+          <!-- Spinning Stars Above Head -->
+          <g class="anim-spin">
+            <text x="48" y="22" font-size="14">⭐</text>
+            <text x="82" y="22" font-size="14">⭐</text>
+          </g>`;
+      }
+
+      return `
+      <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-[3px_3px_0px_#1A1A2E]">
+        <circle cx="70" cy="70" r="62" fill="#FEE2E2" stroke="#1A1A2E" stroke-width="4"/>
+        <!-- Bright RED Spider-Man-Inspired Suit with Crisp Black Web-Line Detailing -->
+        <path d="M26 126 C26 90, 114 90, 114 126 Z" fill="#E11D48" stroke="#1A1A2E" stroke-width="4"/>
+        <!-- Suit Web Lines -->
+        <path d="M70 92 L70 126 M48 96 L56 126 M92 96 L84 126" stroke="#1A1A2E" stroke-width="2" opacity="0.85"/>
+        <path d="M36 106 Q70 114 104 106 M30 118 Q70 124 110 118" fill="none" stroke="#1A1A2E" stroke-width="2" opacity="0.85"/>
+        <!-- Bold Chest Web-Crest Emblem -->
+        <circle cx="70" cy="110" r="7" fill="#1A1A2E"/>
+        <path d="M62 104 L78 116 M78 104 L62 116 M70 100 L70 120" stroke="#1A1A2E" stroke-width="2.5"/>
+        <!-- Chunky Clay Head -->
+        <rect x="61" y="78" width="18" height="16" rx="6" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+        <circle cx="36" cy="58" r="8" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+        <circle cx="104" cy="58" r="8" fill="#FDBA74" stroke="#1A1A2E" stroke-width="3.5"/>
+        <rect x="40" y="24" width="60" height="60" rx="26" fill="#FDBA74" stroke="#1A1A2E" stroke-width="4"/>
+        <!-- Cool Stylized Hair + Red Headband -->
+        <path d="M38 44 C40 16, 100 16, 102 44 C88 32, 54 32, 38 44 Z" fill="#1A1A2E"/>
+        <rect x="40" y="36" width="60" height="7" rx="3" fill="#E11D48" stroke="#1A1A2E" stroke-width="2.5"/>
+        ${faceSVG}
+        ${extraSVG}
+      </svg>`;
+    }
+
+    function renderThemeDoodles(charId) {
+      const el = document.getElementById('theme-bg-doodles');
+      if (!charId) { el.innerHTML = ''; return; }
+      if (charId === 'bablu') {
+        el.innerHTML = `
+          <div class="absolute top-24 left-8 font-code text-lg font-bold text-[#00B4D8] anim-float">&lt;/&gt; const vibe = "beach";</div>
+          <svg class="absolute bottom-16 right-10 w-28 h-28 anim-float" viewBox="0 0 100 100" fill="none" stroke="#00B4D8" stroke-width="4">
+            <rect x="14" y="28" width="72" height="48" rx="10"/><circle cx="50" cy="52" r="16"/>
+          </svg>`;
+      } else if (charId === 'gentle') {
+        el.innerHTML = `
+          <svg class="absolute top-24 left-10 w-36 h-20 anim-float" viewBox="0 0 120 60" fill="#FFC93C">
+            <path d="M60 15 L45 5 L35 20 L5 12 L25 38 L45 32 L60 50 L75 32 L95 38 L115 12 L85 20 L75 5 Z"/>
+          </svg>
+          <svg class="absolute bottom-16 right-10 w-36 h-24 anim-float" viewBox="0 0 120 80" fill="none" stroke="#FFC93C" stroke-width="4">
+            <circle cx="28" cy="58" r="16"/><circle cx="92" cy="58" r="16"/><path d="M28 58 L52 34 L82 34 L92 58"/>
+          </svg>`;
+      } else if (charId === 'krish') {
+        el.innerHTML = `
+          <svg class="absolute top-20 right-10 w-32 h-32 anim-float" viewBox="0 0 100 100" fill="none" stroke="#E11D48" stroke-width="2.5">
+            <circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="22"/><line x1="10" y1="50" x2="90" y2="50"/><line x1="50" y1="10" x2="50" y2="90"/>
+          </svg>
+          <svg class="absolute bottom-12 left-8 w-36 h-24 anim-float" viewBox="0 0 160 90" fill="none" stroke="#16A34A" stroke-width="4">
+            <path d="M10 80 L50 25 L85 80 M65 80 L105 18 L150 80"/>
+          </svg>`;
+      }
+    }
+
+    // =========================================================
+    // 4. DEFAULT STATE & FIREBASE FIRESTORE SYNC (WITH FALLBACK)
+    // =========================================================
+    function getDefaultData() {
+      const nextWeek = new Date(Date.now() + 86400000 * 7).toISOString().split('T')[0];
+      const nextMonth = new Date(Date.now() + 86400000 * 18).toISOString().split('T')[0];
+      return {
+        guiltLevel: 28,
+        notes: [
+          { id: 'n1', charId: 'bablu', period: 'day', title: 'Edit sunset beach portraits & push code update', priority: 'Urgent', done: false },
+          { id: 'n2', charId: 'gentle', period: 'day', title: 'Polish Royal Enfield Meteor & plan midnight cruise', priority: 'Urgent', done: false },
+          { id: 'n3', charId: 'krish', period: 'day', title: 'Call Bablu Balz & Gentle Hero first for once!', priority: 'Squad Duty', done: false }
+        ],
+        goals: [
+          { id: 'g1', charId: 'bablu', type: 'short', title: 'Shoot 50 golden-hour beach frames', progress: 65 },
+          { id: 'g2', charId: 'bablu', type: 'long', title: 'Launch photography + code showcase site', progress: 40 },
+          { id: 'g3', charId: 'gentle', type: 'short', title: 'Complete 300km coastal cruiser ride', progress: 70 },
+          { id: 'g4', charId: 'gentle', type: 'long', title: 'Ride the Himalayan circuit on cruiser', progress: 30 },
+          { id: 'g5', charId: 'krish', type: 'short', title: 'Actually show up to Sunday 6 AM turf cricket', progress: 15 },
+          { id: 'g6', charId: 'krish', type: 'long', title: 'Initiate at least 1 squad trip this year', progress: 10 }
+        ],
+        guiltFeed: [
+          { id: 'gf1', sender: 'bablu', text: "You didn't even call us for a fake Goa plan that we'd cancel anyway—hurtful bro. 🗺️", power: 13, ts: Date.now() - 180000 },
+          { id: 'gf2', sender: 'gentle', text: "Sunday 6 AM cricket ground waited for Baby Batsman... only your 'woke up late' text showed up. 🏏", power: 15, ts: Date.now() - 90000 }
+        ],
+        chat: [
+          { id: 'c1', sender: 'bablu', text: 'All Is Well machas! Welcome to Nanban Squad HQ 🕶️📸', ts: Date.now() - 180000 },
+          { id: 'c2', sender: 'gentle', text: 'Cruiser is fueled up! Did Krish Bro call anyone first today? 🏍️', ts: Date.now() - 120000 },
+          { id: 'c3', sender: 'krish', text: 'Wait da, I was literally about to call you guys! 📞😅', ts: Date.now() - 60000 }
+        ],
+        trips: [
+          {
+            id: 't1',
+            title: 'Sunday 6 AM Turf Cricket & Biryani',
+            dest: 'Marina Beach Turf',
+            date: nextWeek,
+            budget: '₹600 / person',
+            vibe: 'Cricket Match 🏏',
+            notes: 'Call Krish Bro 10 times so Baby Batsman actually wakes up!',
+            rsvp: { bablu: 'in', gentle: 'in', krish: 'ghost' },
+            checklist: [
+              { text: '2 tennis balls & wooden bat', done: true },
+              { text: 'Confirm Krish Bro did not oversleep', done: false }
+            ]
+          },
+          {
+            id: 't2',
+            title: 'Pondicherry Sunrise Cruiser & Movie Trip',
+            dest: 'Rock Beach, Pondicherry',
+            date: nextMonth,
+            budget: '₹2,500 / person',
+            vibe: 'Trip 🏖️',
+            notes: 'Even if this trip has a 1% chance of happening, everyone is invited!',
+            rsvp: { bablu: 'in', gentle: 'in', krish: 'ghost' },
+            checklist: [
+              { text: 'Biker jackets & helmets', done: true },
+              { text: 'Charge camera batteries', done: false }
+            ]
+          }
+        ]
+      };
+    }
+
+    let appData = getDefaultData();
+    let activeChar = null;
+    let activeTab = 'guilt';
+    let notePeriod = 'day';
+    let guiltCategory = 'all';
+    let rolledScenario = null;
+
+    // Firebase Setup (Graceful Fallback to In-Memory if __firebase_config is absent)
+    let db = null;
+    let currentUser = null;
+    let stateDocRef = null;
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nanban-squad-hq';
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        stateDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'nanban_hq', 'shared_state');
+        onSnapshot(stateDocRef, (snap) => {
+          if (snap.exists()) {
+            const remote = snap.data();
+            if (remote && remote.payload) {
+              appData = JSON.parse(remote.payload);
+              if (activeChar) renderAll();
+              else renderGateAvatars();
+            }
+          } else {
+            saveData();
+          }
+          const badge = document.getElementById('sync-status-badge');
+          if (badge) badge.textContent = '☁️ Live Synced';
+        }, (err) => {
+          console.warn('Firestore snapshot fallback:', err);
+        });
+      } catch (e) {
+        console.warn('Running in standalone session mode:', e);
+      }
+    }
+
+    async function saveData() {
+      if (stateDocRef && currentUser) {
+        try {
+          await setDoc(stateDocRef, { payload: JSON.stringify(appData), updatedAt: Date.now() });
+        } catch (e) {
+          console.warn('Cloud save skipped:', e);
+        }
+      }
+    }
+
+    // =========================================================
+    // 5. SHARE INVITE LINK, CLAPPERBOARD, BURSTS & MODALS
+    // =========================================================
+    function shareInviteLink() {
+      playSFX('cheer');
+      const url = window.location.href;
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Invite link copied! Send it to Bablu Balz, Gentle Hero & Krish Bro! ✌️', '#2EC4B6');
+      } catch (e) {
+        showToast('Copy the URL from your browser address bar to share with friends!', '#FFC93C');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function playClapperTransition(callback) {
+      const el = document.getElementById('clapper-overlay');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      setTimeout(() => {
+        if (callback) callback();
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 360);
+    }
+
+    function spawnGuiltBurst(text, color = '#E11D48') {
+      const layer = document.getElementById('burst-layer');
+      const el = document.createElement('div');
+      el.className = 'fixed font-cartoon font-extrabold text-2xl sm:text-3xl px-3 py-1 rounded-xl border-3 border-[#1A1A2E] shadow-[4px_4px_0px_#1A1A2E] anim-burst';
+      el.style.left = `${40 + Math.random() * 25}%`;
+      el.style.top = `${40 + Math.random() * 20}%`;
+      el.style.backgroundColor = color;
+      el.style.color = '#FFFFFF';
+      el.textContent = text;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function showToast(msg, bg = '#FFC93C') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'comic-card px-4 py-2.5 text-xs sm:text-sm font-bold text-[#1A1A2E] anim-pop pointer-events-auto';
+      el.style.backgroundColor = bg;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function openModal(html) {
+      document.getElementById('comic-modal-content').innerHTML = html;
+      const m = document.getElementById('comic-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('comic-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetDemo() {
+      playSFX('pop');
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="text-4xl">♻️</div>
+          <h3 class="text-xl font-bold">Reset Demo Data?</h3>
+          <p class="text-sm opacity-80">Restores starter notes, goals, guilt feed, chat, and trips.</p>
+          <div class="flex gap-2 justify-center">
+            <button onclick="closeModal()" class="comic-btn px-4 py-2 bg-gray-200 text-[#1A1A2E] font-bold text-sm">Cancel</button>
+            <button onclick="executeResetDemo()" class="comic-btn px-4 py-2 bg-[#FF6B35] text-white font-bold text-sm">Yes, Reset!</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeResetDemo() {
+      appData = getDefaultData();
+      saveData();
+      closeModal();
+      if (activeChar) renderAll();
+      showToast('Demo data freshly restored! ✌️');
+      playSFX('cheer');
+    }
+
+    // =========================================================
+    // 6. LOGIN GATE, KRISH BRO LOCK & SECRET VIP PIN
+    // =========================================================
+    function loginAs(charId) {
+      playSFX('boing');
+      playClapperTransition(() => {
+        activeChar = charId;
+        const c = CHARACTERS[charId];
+        document.body.className = `halftone-overlay ${c.themeClass}`;
+        renderThemeDoodles(charId);
+
+        document.getElementById('login-gate').classList.add('hidden');
+        document.getElementById('workspace-app').classList.remove('hidden');
+
+        document.getElementById('header-avatar').innerHTML = getAvatarSVG(charId, appData.guiltLevel);
+        document.getElementById('header-char-name').textContent = c.name;
+        document.getElementById('header-char-badge').textContent = c.badge;
+        document.getElementById('header-char-tagline').textContent = c.tagline;
+
+        if (charId === 'krish') {
+          document.getElementById('friends-guilt-controls').classList.add('hidden');
+          document.getElementById('krish-vip-controls').classList.remove('hidden');
+          document.getElementById('side-quick-guilt-btns').classList.add('hidden');
+        } else {
+          document.getElementById('friends-guilt-controls').classList.remove('hidden');
+          document.getElementById('krish-vip-controls').classList.add('hidden');
+          document.getElementById('side-quick-guilt-btns').classList.remove('hidden');
+        }
+
+        switchTab('guilt');
+        renderAll();
+        showToast(`Welcome, ${c.name}! All Is Well! ✌️`);
+      });
+    }
+
+    function switchCharacter() {
+      playSFX('pop');
+      activeChar = null;
+      document.body.className = 'halftone-overlay';
+      renderThemeDoodles(null);
+      document.getElementById('workspace-app').classList.add('hidden');
+      document.getElementById('login-gate').classList.remove('hidden');
+      document.getElementById('gate-alarm-banner').classList.add('hidden');
+      renderGateAvatars();
+    }
+
+    function triggerKrishLockAlarm() {
+      playSFX('buzzer');
+      const card = document.getElementById('krish-gate-card');
+      const banner = document.getElementById('gate-alarm-banner');
+      card.classList.remove('anim-shake');
+      banner.classList.remove('hidden', 'anim-shake');
+      void card.offsetWidth;
+      card.classList.add('anim-shake');
+      banner.classList.add('anim-shake');
+    }
+
+    function openKrishPinModal() {
+      playSFX('pop');
+      openModal(`
+        <form onsubmit="verifyKrishPin(event)" class="space-y-4 text-center">
+          <div class="text-4xl">🔑🏏</div>
+          <h3 class="text-2xl font-bold">Krish Bro VIP Gate</h3>
+          <p class="text-xs opacity-80">Enter the Secret VIP PIN to unlock Baby Batsman mode:</p>
+          <input id="krish-pin-input" type="password" required placeholder="Enter PIN..." class="comic-input w-full px-4 py-2.5 text-center font-bold uppercase tracking-widest" />
+          <div class="flex gap-2 justify-center">
+            <button type="button" onclick="closeModal()" class="comic-btn px-4 py-2 bg-gray-200 text-[#1A1A2E] font-bold text-sm">Cancel</button>
+            <button type="submit" class="comic-btn px-5 py-2 bg-[#E11D48] text-white font-bold text-sm">Unlock VIP 🏏</button>
+          </div>
+        </form>
+      `);
+      setTimeout(() => document.getElementById('krish-pin-input')?.focus(), 100);
+    }
+
+    function verifyKrishPin(e) {
+      e.preventDefault();
+      const val = document.getElementById('krish-pin-input').value.trim().toUpperCase();
+      if (val === 'KRISH') {
+        closeModal();
+        loginAs('krish');
+      } else {
+        playSFX('buzzer');
+        showToast('❌ Wrong PIN! Nice try trying to sneak in!', '#FF6B35');
+      }
+    }
+
+    // =========================================================
+    // 7. TAB NAVIGATION
+    // =========================================================
+    function switchTab(tab) {
+      playSFX('pop');
+      activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const panel = document.getElementById(`tab-${tab}`);
+      if (panel) {
+        panel.classList.remove('hidden');
+        panel.classList.remove('anim-tab');
+        void panel.offsetWidth;
+        panel.classList.add('anim-tab');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.style.backgroundColor = 'var(--bg-card)';
+        b.style.color = 'var(--text-main)';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tab}`);
+      if (activeBtn) {
+        activeBtn.style.backgroundColor = 'var(--primary)';
+        activeBtn.style.color = '#FFFFFF';
+      }
+    }
+
+    // =========================================================
+    // 8. LIVE GUILT METER & 5-STAGE REACTIVE KRISH BRO
+    // =========================================================
+    function getGuiltStageInfo(lvl) {
+      if (lvl <= 20) return { label: '0–20% Smug & Chill 😎', bubble: `"All Is Well bro! I'm innocent!"`, anim: 'anim-bounce', siren: false };
+      if (lvl <= 45) return { label: '21–45% Nervous Side-Eye 😅', bubble: `"Wait da, I was literally about to call!"`, anim: 'anim-bounce', siren: false };
+      if (lvl <= 70) return { label: '46–70% Sweating & Shaking 💦', bubble: `"Signal issue macha! Ask my network!"`, anim: 'anim-tremble', siren: false };
+      if (lvl <= 90) return { label: '71–90% Full Panic & White Flag 🏳️', bubble: `"Okay okay NEXT weekend trip pakka!!"`, anim: 'anim-tremble', siren: true };
+      return { label: '91–100% TOTAL MELTDOWN 🚨', bubble: `"GUILTY AS CHARGED! Biryani treat on me!"`, anim: 'anim-tremble', siren: true };
+    }
+
+    function renderGuiltMeter() {
+      const lvl = Math.max(0, Math.min(100, appData.guiltLevel));
+      const info = getGuiltStageInfo(lvl);
+      const barPct = Math.max(6, lvl);
+      const svg = getAvatarSVG('krish', lvl);
+
+      document.getElementById('guilt-percent-text').textContent = `${lvl}%`;
+      document.getElementById('nav-guilt-pill').textContent = `${lvl}%`;
+      document.getElementById('guilt-tier-badge').textContent = info.label;
+      document.getElementById('krish-speech-bubble').textContent = info.bubble;
+      document.getElementById('guilt-bar-fill').style.width = `${barPct}%`;
+
+      const av = document.getElementById('reactive-krish-avatar');
+      av.innerHTML = svg;
+      av.className = `w-44 h-44 mx-auto ${info.anim}`;
+
+      // Mobile sticky bar sync
+      document.getElementById('mobile-krish-mini').innerHTML = svg;
+      document.getElementById('mobile-guilt-pct').textContent = `${lvl}%`;
+      document.getElementById('mobile-guilt-bubble').textContent = info.bubble;
+      document.getElementById('mobile-guilt-fill').style.width = `${barPct}%`;
+
+      const shell = document.getElementById('guilt-bar-shell');
+      const siren = document.getElementById('side-siren-banner');
+      if (info.siren) {
+        shell.classList.add('anim-guilt-hot');
+        siren.classList.remove('hidden');
+      } else {
+        shell.classList.remove('anim-guilt-hot');
+        siren.classList.add('hidden');
+      }
+    }
+
+    function adjustGuilt(delta) {
+      appData.guiltLevel = Math.max(0, Math.min(100, appData.guiltLevel + delta));
+      saveData();
+      renderGuiltMeter();
+    }
+
+    function setGuiltCategory(cat) {
+      guiltCategory = cat;
+      document.querySelectorAll('.gcat-btn').forEach(b => {
+        b.style.backgroundColor = 'var(--bg-card)';
+        b.style.color = 'var(--text-main)';
+      });
+      const active = document.getElementById(`gcat-${cat}`);
+      if (active) {
+        active.style.backgroundColor = '#FFC93C';
+        active.style.color = '#1A1A2E';
+      }
+      renderGuiltBank();
+    }
+
+    function renderGuiltBank() {
+      const grid = document.getElementById('guilt-bank-grid');
+      if (!grid) return;
+      const items = guiltCategory === 'all' ? GUILT_BANK : GUILT_BANK.filter(q => q.cat === guiltCategory);
+      grid.innerHTML = items.map((q, idx) => `
+        <div class="comic-card p-3.5 flex flex-col justify-between gap-2.5">
+          <p class="text-xs sm:text-sm font-bold leading-snug">"${escapeHtml(q.text)}"</p>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-[var(--bg-accent)] text-[#1A1A2E] border border-[#1A1A2E]">+${q.power}% GUILT</span>
+            <button onclick="fireBankItem(${GUILT_BANK.indexOf(q)})" ${activeChar === 'krish' ? 'disabled' : ''} class="comic-btn px-3 py-1 text-xs font-bold bg-[#FF6B35] text-white disabled:opacity-40">
+              🔥 Add Guilt
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function fireBankItem(idx) {
+      const q = GUILT_BANK[idx];
+      if (!q) return;
+      launchGuiltTrip(q.text, q.power);
+    }
+
+    function spinRandomGuilt() {
+      playSFX('boing');
+      const pick = GUILT_BANK[Math.floor(Math.random() * GUILT_BANK.length)];
+      rolledScenario = pick;
+      const box = document.getElementById('random-guilt-box');
+      box.textContent = `"${pick.text}" (+${pick.power}% Guilt)`;
+      box.classList.remove('anim-pop');
+      void box.offsetWidth;
+      box.classList.add('anim-pop');
+      document.getElementById('btn-fire-rolled').disabled = false;
+    }
+
+    function fireRolledGuilt() {
+      if (!rolledScenario) return;
+      launchGuiltTrip(rolledScenario.text, rolledScenario.power);
+      rolledScenario = null;
+      document.getElementById('btn-fire-rolled').disabled = true;
+    }
+
+    function submitCustomGuilt(e) {
+      e.preventDefault();
+      const text = document.getElementById('custom-guilt-text').value.trim();
+      const power = parseInt(document.getElementById('custom-guilt-power').value, 10);
+      if (!text) return;
+      launchGuiltTrip(text, power);
+      e.target.reset();
+    }
+
+    function quickSideGuilt(power, text) {
+      launchGuiltTrip(text, power);
+    }
+
+    function launchGuiltTrip(text, power) {
+      playSFX('buzzer');
+      adjustGuilt(power);
+      spawnGuiltBurst(`+${power}% GUILT! 🚨`, '#E11D48');
+      appData.guiltFeed.unshift({ id: 'gf-' + Date.now(), sender: activeChar || 'bablu', text, power, ts: Date.now() });
+      saveData();
+      renderGuiltFeed();
+
+      const av = document.getElementById('reactive-krish-avatar');
+      av.classList.remove('anim-shake');
+      void av.offsetWidth;
+      av.classList.add('anim-shake');
+    }
+
+    function confirmMercyReset() {
+      playSFX('pop');
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="text-4xl">🕊️</div>
+          <h3 class="text-xl font-bold">Show Mercy to Krish Bro?</h3>
+          <p class="text-sm opacity-80">Reset his Guilt Meter back to 0% (until he ghosts again in 5 minutes)?</p>
+          <div class="flex gap-2 justify-center">
+            <button onclick="closeModal()" class="comic-btn px-4 py-2 bg-gray-200 text-[#1A1A2E] font-bold text-sm">No Mercy!</button>
+            <button onclick="executeMercyReset()" class="comic-btn px-4 py-2 bg-[#2EC4B6] text-[#1A1A2E] font-bold text-sm">Reset to 0% 🕊️</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeMercyReset() {
+      appData.guiltLevel = 0;
+      saveData();
+      closeModal();
+      renderGuiltMeter();
+      playSFX('cheer');
+      showToast('🕊️ Guilt Meter reset to 0%! Enjoy it while it lasts, Krish Bro!', '#2EC4B6');
+    }
+
+    function submitKrishExcuse(e) {
+      e.preventDefault();
+      const text = document.getElementById('krish-excuse-input').value.trim();
+      if (!text) return;
+      playSFX('pop');
+      adjustGuilt(-8);
+      spawnGuiltBurst('-8% EXCUSE! 🏏', '#16A34A');
+      appData.guiltFeed.unshift({ id: 'gf-' + Date.now(), sender: 'krish', text: `[VIP Excuse] ${text}`, power: -8, ts: Date.now() });
+      saveData();
+      e.target.reset();
+      renderGuiltFeed();
+    }
+
+    function spinThirdUmpire() {
+      const screen = document.getElementById('third-umpire-screen');
+      screen.textContent = '📺 Checking UltraEdge & Call Logs...';
+      playSFX('boing');
+      setTimeout(() => {
+        const notOut = Math.random() >= 0.45;
+        if (notOut) {
+          playSFX('cheer');
+          adjustGuilt(-15);
+          spawnGuiltBurst('NOT OUT! -15% 🟢', '#16A34A');
+          screen.innerHTML = `<span class="text-[#16A34A] text-base">🟢 NOT OUT! Guilt -15%!</span>`;
+          appData.guiltFeed.unshift({ id: 'gf-' + Date.now(), sender: 'krish', text: '📺 THIRD UMPIRE: NOT OUT! Baby Batsman survives!', power: -15, ts: Date.now() });
+        } else {
+          playSFX('buzzer');
+          adjustGuilt(10);
+          spawnGuiltBurst('CAUGHT LYING! +10% 🔴', '#E11D48');
+          screen.innerHTML = `<span class="text-[#E11D48] text-base">🔴 OUT! CAUGHT LYING! Guilt +10%!</span>`;
+          appData.guiltFeed.unshift({ id: 'gf-' + Date.now(), sender: 'krish', text: '📺 THIRD UMPIRE: OUT! Caught making excuses!', power: 10, ts: Date.now() });
+        }
+        saveData();
+        renderGuiltFeed();
+      }, 650);
+    }
+
+    function renderGuiltFeed() {
+      const list = document.getElementById('guilt-feed-list');
+      if (!list) return;
+      if (!appData.guiltFeed.length) {
+        list.innerHTML = `<div class="comic-card p-5 text-center font-bold opacity-75">No guilt trips yet! Krish Bro is way too comfortable right now.</div>`;
+        return;
+      }
+      list.innerHTML = appData.guiltFeed.slice(0, 20).map(g => {
+        const c = CHARACTERS[g.sender] || CHARACTERS.bablu;
+        const badgeText = g.power >= 0 ? `+${g.power}% Guilt` : `${g.power}% Guilt`;
+        return `
+        <div class="comic-card p-4 space-y-1.5 anim-pop">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border-2 border-[#1A1A2E]" style="background:${c.bubbleBg}; color:#1A1A2E;">
+              ${c.name} • ${badgeText}
+            </span>
+            <span class="text-[11px] opacity-70">${new Date(g.ts || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+          <p class="font-bold text-sm">"${escapeHtml(g.text)}"</p>
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================
+    // 9. TAB 2: NOTES & REMINDERS
+    // =========================================================
+    function setNotePeriod(p) {
+      notePeriod = p;
+      ['day', 'week', 'month'].forEach(k => {
+        const b = document.getElementById(`note-sub-${k}`);
+        if (k === p) { b.style.backgroundColor = 'var(--secondary)'; b.style.color = '#FFFFFF'; }
+        else { b.style.backgroundColor = 'var(--bg-card)'; b.style.color = 'var(--text-main)'; }
+      });
+      renderNotes();
+    }
+
+    function addNote(e) {
+      e.preventDefault();
+      const title = document.getElementById('note-title').value.trim();
+      const priority = document.getElementById('note-priority').value;
+      if (!title) return;
+      appData.notes.unshift({ id: 'n-' + Date.now(), charId: activeChar, period: notePeriod, title, priority, done: false });
+      saveData();
+      e.target.reset();
+      renderNotes();
+      playSFX('pop');
+      showToast('Reminder added! 📝');
+    }
+
+    function toggleNote(id) {
+      const n = appData.notes.find(x => x.id === id);
+      if (!n) return;
+      n.done = !n.done;
+      saveData();
+      renderNotes();
+      if (n.done) { playSFX('cheer'); showToast('Task knocked out! 🎉', '#2EC4B6'); }
+    }
+
+    function deleteNote(id) {
+      appData.notes = appData.notes.filter(x => x.id !== id);
+      saveData();
+      renderNotes();
+      playSFX('pop');
+    }
+
+    function renderNotes() {
+      const list = document.getElementById('notes-list');
+      if (!list || !activeChar) return;
+      const items = appData.notes.filter(n => n.charId === activeChar && n.period === notePeriod);
+      if (!items.length) {
+        list.innerHTML = `<div class="comic-card p-6 text-center col-span-full font-bold opacity-75">No reminders for this ${notePeriod} yet! Add one above. ✨</div>`;
+        return;
+      }
+      list.innerHTML = items.map(n => {
+        const badgeBg = n.priority === 'Urgent' ? '#FF6B35' : n.priority === 'Squad Duty' ? '#FFC93C' : '#00B4D8';
+        return `
+        <div class="comic-card p-4 flex items-start justify-between gap-3 anim-pop ${n.done ? 'opacity-65' : ''}">
+          <div class="flex items-start gap-3">
+            <input type="checkbox" ${n.done ? 'checked' : ''} onchange="toggleNote('${n.id}')" class="w-5 h-5 mt-0.5 accent-[var(--primary)] cursor-pointer" />
+            <div>
+              <p class="font-bold text-sm sm:text-base ${n.done ? 'line-through' : ''}">${escapeHtml(n.title)}</p>
+              <span class="inline-block mt-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full text-[#1A1A2E] border border-[#1A1A2E]" style="background:${badgeBg}">${n.priority}</span>
+            </div>
+          </div>
+          <button onclick="deleteNote('${n.id}')" class="text-xs font-bold text-red-500 px-2 py-1 cursor-pointer">✖</button>
+        </div>`;
+      }).join('');
+    }
+
+    // =========================================================
+    // 10. TAB 3: GOALS TRACKER
+    // =========================================================
+    function addGoal(e) {
+      e.preventDefault();
+      const title = document.getElementById('goal-title').value.trim();
+      const type = document.getElementById('goal-type').value;
+      if (!title) return;
+      appData.goals.unshift({ id: 'g-' + Date.now(), charId: activeChar, type, title, progress: 0 });
+      saveData();
+      e.target.reset();
+      renderGoals();
+      playSFX('pop');
+      showToast('Goal locked in! 🎯');
+    }
+
+    function updateGoalProgress(id, val) {
+      const g = appData.goals.find(x => x.id === id);
+      if (!g) return;
+      g.progress = parseInt(val, 10);
+      saveData();
+      renderGoals();
+      if (g.progress === 100) {
+        playSFX('cheer');
+        spawnGuiltBurst('🏆 100% GOAL! 🎉', '#2EC4B6');
+        showToast(`🏆 100% ACHIEVED! All Is Well, ${CHARACTERS[activeChar].name}!`, '#2EC4B6');
+      }
+    }
+
+    function deleteGoal(id) {
+      appData.goals = appData.goals.filter(x => x.id !== id);
+      saveData();
+      renderGoals();
+      playSFX('pop');
+    }
+
+    function renderGoals() {
+      if (!activeChar) return;
+      const mine = appData.goals.filter(g => g.charId === activeChar);
+      const build = (arr) => {
+        if (!arr.length) return `<div class="comic-card p-5 text-center text-sm font-bold opacity-75">No goals here yet!</div>`;
+        return arr.map(g => `
+          <div class="comic-card p-4 space-y-3 anim-pop">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-base">${escapeHtml(g.title)}</h4>
+              <button onclick="deleteGoal('${g.id}')" class="text-xs font-bold text-red-500 cursor-pointer">✖</button>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold">
+                <span>Progress</span>
+                <span>${g.progress}% ${g.progress === 100 ? '🏆🎉' : ''}</span>
+              </div>
+              <input type="range" min="0" max="100" value="${g.progress}" onchange="updateGoalProgress('${g.id}', this.value)" class="comic-slider w-full" />
+            </div>
+          </div>
+        `).join('');
+      };
+      document.getElementById('short-goals-list').innerHTML = build(mine.filter(g => g.type === 'short'));
+      document.getElementById('long-goals-list').innerHTML = build(mine.filter(g => g.type === 'long'));
+    }
+
+    // =========================================================
+    // 11. TAB 4: SQUAD GROUP CHAT
+    // =========================================================
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      pushChat(activeChar, text);
+    }
+
+    function sendQuickSticker(text) {
+      pushChat(activeChar, text);
+    }
+
+    function chatPingGuilt() {
+      launchGuiltTrip('Fired a live +10% Guilt Ping straight from Squad Group Chat! 🚨', 10);
+      pushChat(activeChar, '🚨 GUILT +10! Krish Bro explain yourself right now!');
+    }
+
+    function pushChat(senderId, text) {
+      playSFX('pop');
+      appData.chat.push({ id: 'c-' + Date.now(), sender: senderId, text, ts: Date.now() });
+      saveData();
+      renderChat();
+
+      const botOn = document.getElementById('toggle-krish-bot')?.checked;
+      if (botOn && senderId !== 'krish') {
+        setTimeout(() => {
+          const excuse = KRISH_BOT_EXCUSES[Math.floor(Math.random() * KRISH_BOT_EXCUSES.length)];
+          appData.chat.push({ id: 'c-bot-' + Date.now(), sender: 'krish', text: excuse, ts: Date.now() });
+          saveData();
+          renderChat();
+          playSFX('boing');
+        }, 700);
+      }
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      if (!box) return;
+      box.innerHTML = appData.chat.map(m => {
+        const c = CHARACTERS[m.sender] || CHARACTERS.bablu;
+        const isMe = m.sender === activeChar;
+        const t = new Date(m.ts || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return `
+        <div class="flex items-end gap-2.5 ${isMe ? 'flex-row-reverse' : ''}">
+          <div class="w-10 h-10 shrink-0">${getAvatarSVG(m.sender, appData.guiltLevel)}</div>
+          <div class="max-w-[78%] rounded-2xl p-3 border-3 text-[#1A1A2E]" style="background:${c.bubbleBg}; border-color:${c.bubbleBorder};">
+            <div class="flex items-center justify-between gap-3 mb-1">
+              <span class="text-xs font-bold">${c.name}</span>
+              <span class="text-[10px] opacity-70">${t}</span>
+            </div>
+            <p class="text-sm font-medium break-words">${escapeHtml(m.text)}</p>
+          </div>
+        </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================
+    // 12. TAB 5: EVENTS & TRIP PLANNER
+    // =========================================================
+    function addTrip(e) {
+      e.preventDefault();
+      appData.trips.unshift({
+        id: 't-' + Date.now(),
+        title: document.getElementById('trip-title').value.trim(),
+        dest: document.getElementById('trip-dest').value.trim(),
+        date: document.getElementById('trip-date').value,
+        vibe: document.getElementById('trip-vibe').value,
+        budget: document.getElementById('trip-budget').value.trim() || 'TBD',
+        notes: document.getElementById('trip-notes').value.trim(),
+        rsvp: { bablu: 'in', gentle: 'in', krish: 'ghost' },
+        checklist: [{ text: 'Confirm nobody ghosts!', done: false }]
+      });
+      saveData();
+      e.target.reset();
+      renderTrips();
+      playSFX('cheer');
+      showToast('New squad event created! 🗺️');
+    }
+
+    function cycleRsvp(tripId, charId) {
+      const t = appData.trips.find(x => x.id === tripId);
+      if (!t) return;
+      const order = ['in', 'maybe', 'ghost'];
+      const cur = t.rsvp[charId] || 'maybe';
+      t.rsvp[charId] = order[(order.indexOf(cur) + 1) % order.length];
+      saveData();
+      renderTrips();
+      playSFX('pop');
+      if (charId === 'krish' && t.rsvp[charId] === 'ghost') {
+        showToast('🚨 Krish Bro is on "99% Might Ghost"! Fire up the Guilt Meter!', '#FF6B35');
+      }
+    }
+
+    function addTripCheckItem(e, tripId) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const text = input.value.trim();
+      if (!text) return;
+      const t = appData.trips.find(x => x.id === tripId);
+      if (!t) return;
+      t.checklist.push({ text, done: false });
+      input.value = '';
+      saveData();
+      renderTrips();
+      playSFX('pop');
+    }
+
+    function toggleTripCheckItem(tripId, idx) {
+      const t = appData.trips.find(x => x.id === tripId);
+      if (!t || !t.checklist[idx]) return;
+      t.checklist[idx].done = !t.checklist[idx].done;
+      saveData();
+      renderTrips();
+      playSFX('pop');
+    }
+
+    function deleteTrip(tripId) {
+      appData.trips = appData.trips.filter(x => x.id !== tripId);
+      saveData();
+      renderTrips();
+      playSFX('pop');
+    }
+
+    function getCountdown(dateStr) {
+      if (!dateStr) return 'Soon';
+      const diff = Math.ceil((new Date(dateStr) - new Date()) / 86400000);
+      if (diff < 0) return 'Done ✅';
+      if (diff === 0) return 'TODAY! 🔥';
+      return `${diff} day${diff === 1 ? '' : 's'} left ⏳`;
+    }
+
+    function renderTrips() {
+      const list = document.getElementById('trips-list');
+      if (!list) return;
+      if (!appData.trips.length) {
+        list.innerHTML = `<div class="comic-card p-6 text-center col-span-full font-bold opacity-75">No events planned yet! Create one above. 🗺️</div>`;
+        return;
+      }
+      const rsvpLabels = { in: 'In! 🔥', maybe: 'Maybe 🤔', ghost: '99% Might Ghost 👻' };
+      const rsvpColors = { in: '#16A34A', maybe: '#F59E0B', ghost: '#E11D48' };
+
+      list.innerHTML = appData.trips.map(t => `
+        <div class="comic-card p-5 space-y-4 anim-pop">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFC93C] text-[#1A1A2E] border-2 border-[#1A1A2E]">${t.vibe}</span>
+              <h3 class="text-xl font-bold mt-2">${escapeHtml(t.title)}</h3>
+              <p class="text-xs font-bold opacity-80">📍 ${escapeHtml(t.dest)} • 💰 ${escapeHtml(t.budget)}</p>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--primary)] text-white">${getCountdown(t.date)}</span>
+              <button onclick="deleteTrip('${t.id}')" class="block ml-auto mt-1 text-xs text-red-500 font-bold cursor-pointer">Delete</button>
+            </div>
+          </div>
+
+          ${t.notes ? `<p class="text-sm bg-[var(--bg-accent)] text-[#1A1A2E] p-2.5 rounded-xl border-2 border-[var(--border-color)] font-medium">${escapeHtml(t.notes)}</p>` : ''}
+
+          <div>
+            <p class="text-xs font-bold mb-2">Squad RSVP (Tap to toggle):</p>
+            <div class="grid grid-cols-3 gap-2">
+              ${['bablu', 'gentle', 'krish'].map(cid => {
+                const st = t.rsvp[cid] || 'maybe';
+                return `
+                <button onclick="cycleRsvp('${t.id}', '${cid}')" class="comic-btn p-2 text-center text-white" style="background:${rsvpColors[st]}">
+                  <div class="text-[11px] font-bold truncate">${CHARACTERS[cid].name}</div>
+                  <div class="text-[10px] font-bold">${rsvpLabels[st]}</div>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t-2 border-dashed border-[var(--border-color)]">
+            <p class="text-xs font-bold">🎒 Shared Packing &amp; Checklist:</p>
+            <div class="space-y-1.5">
+              ${(t.checklist || []).map((item, idx) => `
+                <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                  <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleTripCheckItem('${t.id}', ${idx})" class="w-4 h-4 accent-[var(--primary)]" />
+                  <span class="${item.done ? 'line-through opacity-60' : ''}">${escapeHtml(item.text)}</span>
+                </label>
+              `).join('')}
+            </div>
+            <form onsubmit="addTripCheckItem(event, '${t.id}')" class="flex gap-2 mt-2">
+              <input type="text" required placeholder="Add item..." class="comic-input flex-1 px-2.5 py-1.5 text-xs" />
+              <button type="submit" class="comic-btn px-3 py-1.5 bg-[var(--secondary)] text-white text-xs font-bold">+</button>
+            </form>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 13. HELPERS, EXPORTS TO WINDOW & INIT
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderGateAvatars() {
+      document.getElementById('gate-avatar-bablu').innerHTML = getAvatarSVG('bablu');
+      document.getElementById('gate-avatar-gentle').innerHTML = getAvatarSVG('gentle');
+      document.getElementById('gate-avatar-krish').innerHTML = getAvatarSVG('krish', 10);
+    }
+
+    function renderAll() {
+      setGuiltCategory(guiltCategory);
+      setNotePeriod(notePeriod);
+      renderGoals();
+      renderGuiltMeter();
+      renderGuiltFeed();
+      renderChat();
+      renderTrips();
+    }
+
+    // Expose functions for inline onclick handlers
+    Object.assign(window, {
+      loginAs, switchCharacter, triggerKrishLockAlarm, openKrishPinModal, verifyKrishPin,
+      switchTab, toggleSound, shareInviteLink, confirmResetDemo, executeResetDemo, closeModal,
+      setNotePeriod, addNote, toggleNote, deleteNote,
+      addGoal, updateGoalProgress, deleteGoal,
+      setGuiltCategory, fireBankItem, spinRandomGuilt, fireRolledGuilt, submitCustomGuilt,
+      quickSideGuilt, confirmMercyReset, executeMercyReset, submitKrishExcuse, spinThirdUmpire,
+      sendChatMessage, sendQuickSticker, chatPingGuilt,
+      addTrip, cycleRsvp, addTripCheckItem, toggleTripCheckItem, deleteTrip
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGateAvatars();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
